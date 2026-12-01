@@ -7,7 +7,7 @@
 pros::MotorGroup slideMotor({-2,12});
 pros::Motor clawMotor(-15);
 pros::Motor toggleMotor(-6);
-int autonNumber = 4;
+int autonNumber = 1;
 pros::Distance backSensor(19);
 pros::MotorGroup left_motors({-7,-8,-10}); // left motors on ports 1, 2, 3
 pros::MotorGroup right_motors({3, 4, 5}); // right motors on ports 4, 5, 6
@@ -180,6 +180,7 @@ void competition_initialize() {}
  */
 void autonomous() {
         if(autonNumber == 0){
+                //match driver side
                 chassis.setPose(-63, -4, 90);
                 toggleMotor.move_relative(2000, 600);
                 //clawMotor.move_relative(1000, 600);
@@ -209,7 +210,8 @@ void autonomous() {
                 chassis.moveToPose(-30, -19, 265, 1250,{.forwards=false,.minSpeed=45},false);
         }
         else if(autonNumber== 1){
-               chassis.setPose(-63, -4, 90);
+                //skills auton
+                chassis.setPose(-63, -4, 90);
                 toggleMotor.move_relative(2000, 600);
                 //clawMotor.move_relative(1000, 600);
                 pros::delay(1000);
@@ -231,31 +233,92 @@ void autonomous() {
                 //chassis.moveToPose(-24, -24, 125, 2000,{.maxSpeed=30},false);
                 slideMotor.move_relative(2000, 600);
                 chassis.turnToHeading(265, 1200,{},false);
-                chassis.moveToPose(-46, -23.5, 265, 1500,{.lead=0},false);
+                chassis.moveToPose(-46, -25, 270, 1500,{.lead=0},false);
                 
                 slideMotor.move_relative(-1000, 600);
                 clawMotor.move_relative(-1000, 600);
                 pros::delay(1000);
                 chassis.moveToPose(-24, -24, 225, 1500,{.forwards=false,.lead=0},false); 
                 slideMotor.move_relative(-1000,600);
-                clawMotor.move_relative(12000, 600);
+                clawMotor.move_relative(-1000, 600);
                 //chassis.moveToPose(-36, -36, 225, 1500,{.minSpeed=25,.earlyExitRange=2});
-                chassis.moveToPose(-38, -38, 225, 3000,{.maxSpeed=30},false);
+                chassis.moveToPose(-42, -42, 220, 3000,{.maxSpeed=30},false);
+                clawMotor.move_relative(12000, 600);
                 pros::delay(500);
-                chassis.moveToPose(-47, -47, 225, 3000,{.maxSpeed=25},false);
-                pros::delay(500);
+                //chassis.moveToPose(-47, -47, 225, 3000,{.maxSpeed=25},false);
+                //clawMotor.move_relative(12000, 600);
+                //pros::delay(500);
                 slideMotor.move_relative(3000,600);
                 chassis.turnToHeading(0, 1000,{},false);
                 chassis.moveToPose(-47, -27,0, 1500,{.lead=0},false);
-                slideMotor.move_relative(-1500, 600);
+                slideMotor.move_relative(-1500, 400);
                 clawMotor.move_relative(-1000, 600);
                 pros::delay(1000);
                 slideMotor.move_relative(-1500, 600);
                 chassis.moveToPose(-48, -60, 0, 2000,{.forwards=false},false);
                 
                 chassis.setPose(chassis.getPose().x,(backSensor.get_distance()/25.4)-64.48,chassis.getPose().theta);
-                chassis.moveToPose(-48, -60, 0, 750,{},false);
+                if(chassis.getPose().y>-60)
+                {
+                        chassis.moveToPose(-48, -60, 0, 750,{.forwards=false},false);
+                }
+                else
+                {
+                        chassis.moveToPose(-48, -60, 0, 750,{},false);
+                }
+                //chassis.moveToPose(-48, -60, 0, 750,{},false);
                 chassis.turnToHeading(270, 1200);
+                clawMotor.move_relative(1000, 600);
+                chassis.moveToPose(-62,-61,270,1500,{},false);
+                clawMotor.move_relative(5000, 600);
+                //pros::delay(250);
+                //slideMotor.move_relative(1500, 600);
+                chassis.moveToPose(-50, -60,270, 2000,{.forwards=false});
+                pros::delay(1000);
+                slideMotor.move_relative(1500, 600);
+                chassis.turnToHeading(60, 1000);
+                chassis.moveToPose(-25, -51, 60, 1500,{},false);
+                slideMotor.move_relative(-1500, 600);
+                clawMotor.move_relative(-1000, 600);
+                pros::delay(500);
+                chassis.moveToPose(-50, -60,270, 2000,{.forwards=false,.lead=0},false);
+                //pin 2
+                //clawMotor.move_relative(10000, 600);
+                chassis.moveToPose(-63,-61,270,1500,{},false);
+                clawMotor.move_relative(5000, 600);
+                //pros::delay(250);
+                //slideMotor.move_relative(2500, 600);
+                chassis.moveToPose(-50, -60,270, 2000,{.forwards=false});
+                pros::delay(1000);
+                slideMotor.move_relative(2500, 600);
+                chassis.turnToHeading(60, 1000);
+                chassis.moveToPose(-25, -50, 60, 1500,{},false);
+                slideMotor.move_relative(-1500, 600);
+                clawMotor.move_relative(-1000, 600);
+                pros::delay(500);
+                chassis.moveToPose(-50, -62,270, 2000,{.forwards=false,.lead=0},false);
+                slideMotor.move_relative(-1000, 600);
+                clawMotor.move_relative(1500, 600);
+                //pin 3
+                //clawMotor.move_relative(10000, 600);
+                chassis.moveToPose(-64,-63,270,1500,{},false);
+                //pros::delay(250);
+                clawMotor.move_relative(5000, 600);
+                chassis.moveToPose(-50, -60,270, 2000,{.forwards=false},false);
+                pros::delay(1000);
+                slideMotor.move_relative(3500, 600);
+                chassis.turnToHeading(60, 1000);
+                chassis.moveToPose(-25, -51, 60, 2000,{},false);
+                slideMotor.move_relative(-1500, 400);
+                clawMotor.move_relative(-1000, 600);
+                pros::delay(500);
+                chassis.moveToPose(-50, -63,90, 2500,{.forwards=false,.lead=0},false);
+                slideMotor.move_relative(-2000, 600);
+                chassis.moveToPose(4, -63,0, 2500,{.forwards=true,.lead=0},false);
+                chassis.moveToPoint(4, -67, 1000,{.forwards=false,.minSpeed=100});
+                toggleMotor.move_relative(2000, 600);
+                pros::delay(750);
+                chassis.moveToPose(4, -15 ,0, 2500,{.forwards=true,.lead=0,.minSpeed=100},false);
         }
         else if (autonNumber == 4)
         {
@@ -263,41 +326,49 @@ void autonomous() {
                 chassis.turnToHeading(270, 1000);
                 clawMotor.move_relative(10000, 600);
                 chassis.moveToPose(-65,-60,270,1500,{},false);
-                pros::delay(1000);
+                pros::delay(250);
                 slideMotor.move_relative(1500, 600);
                 chassis.moveToPose(-50, -60,270, 1000,{.forwards=false},false);
                 chassis.turnToHeading(60, 1000);
                 chassis.moveToPose(-25, -51, 60, 1500,{},false);
                 slideMotor.move_relative(-1500, 600);
                 clawMotor.move_relative(-1000, 600);
-                pros::delay(1000);
+                pros::delay(500);
                 chassis.moveToPose(-50, -60,270, 2000,{.forwards=false,.lead=0},false);
                 //pin 2
                 clawMotor.move_relative(10000, 600);
                 chassis.moveToPose(-65,-61,270,1500,{},false);
+                pros::delay(250);
+                //slideMotor.move_relative(2500, 600);
+                chassis.moveToPose(-50, -60,270, 1000,{.forwards=false});
                 pros::delay(1000);
                 slideMotor.move_relative(2500, 600);
-                chassis.moveToPose(-50, -60,270, 1000,{.forwards=false},false);
                 chassis.turnToHeading(60, 1000);
                 chassis.moveToPose(-25, -50, 60, 1500,{},false);
                 slideMotor.move_relative(-1500, 600);
                 clawMotor.move_relative(-1000, 600);
-                pros::delay(1000);
+                pros::delay(500);
                 chassis.moveToPose(-50, -62,270, 2000,{.forwards=false,.lead=0},false);
                 slideMotor.move_relative(-1000, 600);
                 //pin 3
                 clawMotor.move_relative(10000, 600);
-                chassis.moveToPose(-65,-63,270,1500,{},false);
-                pros::delay(1000);
+                chassis.moveToPose(-65,-65,270,1500,{},false);
+                pros::delay(250);
                 slideMotor.move_relative(3500, 600);
                 chassis.moveToPose(-50, -60,270, 1000,{.forwards=false},false);
                 chassis.turnToHeading(60, 1000);
                 chassis.moveToPose(-25, -51, 60, 2000,{},false);
-                slideMotor.move_relative(-1500, 600);
+                slideMotor.move_relative(-1000, 400);
                 clawMotor.move_relative(-1000, 600);
-                pros::delay(1000);
+                //pros::delay(500);
                 chassis.moveToPose(-50, -65,90, 2500,{.forwards=false,.lead=0},false);
                 slideMotor.move_relative(-2000, 600);
+                chassis.moveToPose(-2, -63,0, 2500,{.forwards=true,.lead=0},false);
+                toggleMotor.move_relative(2000, 600);
+                pros::delay(750);
+                chassis.moveToPose(-2, -15 ,0, 2500,{.forwards=true,.lead=0},false);
+
+
                 
                 //chassis.moveToPose(-50, -60,270, 2000,{.forwards=false,.lead=0},false);
         }
